@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>De Dev.David para Jaisa</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #000001 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            text-align: center;
+            max-width: 500px;
+            width: 90%;
+            position: relative;
+            z-index: 10;
+        }
+
+        h1 {
+            color: #e03232;
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            animation: pulsar 2s infinite;
+        }
+        @media (max-widht:600 px){
+            h1{
+                font-size: 1.8em;
+            }
+            .mensagem{
+                font-size: 1.1em;
+            }
+            .botoes{
+                flex-direction: column;
+                gap: 15px;
+            }
+            button {
+                width: 100%;
+                padding: 15px 30px;
+            }
+        }
+
+        @keyframes pulsar {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .mensagem {
+            font-size: 1.3em;
+            color: #333;
+            margin: 30px 0;
+            line-height: 1.6;
+        }
+
+        .botoes {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 40px;
+        }
+
+        button {
+            padding: 15px 40px;
+            font-size: 1.2em;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+        }
+
+        .btn-sim {
+            background: linear-gradient(135deg, #ff6b6b, #ff8787);
+            color: white;
+        }
+
+        .btn-sim:hover {
+            transform: scale(1.1);
+            box-shadow: 0 10px 30px rgba(255,107,107,0.4);
+        }
+
+        .btn-nao {
+            background: #ddd;
+            color: #666;
+            position: relative;
+        }
+
+        .btn-nao:hover {
+            background: #ccc;
+        }
+
+        /* Corações flutuantes */
+        .coracao {
+            position: fixed;
+            font-size: 30px;
+            animation: flutuar 6s infinite;
+            opacity: 0;
+        }
+
+        @keyframes flutuar {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Tela de sucesso */
+        .sucesso {
+            display: none;
+            animation: aparecer 0.5s;
+        }
+
+        @keyframes aparecer {
+            from {
+                opacity: 0;
+                transform: scale(0.5);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .sucesso h1 {
+            font-size: 3em;
+            color: #ff6b6b;
+        }
+
+        .sucesso .emoji {
+            font-size: 5em;
+            margin: 20px 0;
+        }
+
+        .firework {
+            position: fixed;
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+        }
+
+        @keyframes explodir {
+            0% {
+                transform: translate(0, 0);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(var(--x), var(--y));
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container" id="pergunta">
+        <h1>Xô te perguntar uma coisa???</h1>
+        <div class="mensagem">
+            <p>De Dev.David💻 para Jaisa❤️</p>
+             <p>É SÉRIO!!!!!</p>
+            <p style="margin-top: 20px; font-size: 1.5em; color: #ff6b6b;">
+                <strong>Quer namorar comigo?</strong>
+            </p>
+        </div>
+        <div class="botoes">
+            <button class="btn-sim" onclick="aceitou()"> SIM </button>
+            <button class="btnss-nao" id="btnNao" onmouseover="fujir()" ontouchstart="fujir()">Não</button>
+        </div>
+    </div>
+
+    <div class="container sucesso" id="sucesso">
+        <div class="emoji">🎉❤️🎊</div>
+        <h1>SIIIIM! 💕</h1>
+        <div class="mensagem">
+            <p style="font-size: 1.5em;">Você me faz um homem melhor a cada dia!</p>
+            <p style="margin-top: 20px;">Prometo ser o melhor de mim até nos momentos mais dificeis! </p>
+            <p style="margin-top: 20px;">Por você até em front end que não é minha área eu tô mexendo kkkkkkkkkkkkkkkk </p>
+        </div>
+    </div>
+
+    <script>
+        // Criar corações flutuantes
+        function criarCoracao() {
+            const coracao = document.createElement('div');
+            coracao.className = 'coracao';
+            coracao.innerHTML = '❤️';
+            coracao.style.left = Math.random() * 100 + 'vw';
+            coracao.style.animationDelay = Math.random() * 2 + 's';
+            coracao.style.animationDuration = (Math.random() * 3 + 4) + 's';
+            document.body.appendChild(coracao);
+
+            setTimeout(() => coracao.remove(), 6000);
+        }
+
+        // Criar corações continuamente
+        setInterval(criarCoracao, 300);
+
+        // Botão "Não" foge do mouse
+        function fujir() {
+            const btn = document.getElementById('btnNao');
+            const maxX = window.innerWidth - btn.offsetWidth - 100;
+            const maxY = window.innerHeight - btn.offsetHeight - 100;
+            
+            const novoX = Math.random() * maxX;
+            const novoY = Math.random() * maxY;
+            
+            btn.style.position = 'fixed';
+            btn.style.left = novoX + 'px';
+            btn.style.top = novoY + 'px';
+        }
+
+        // Quando aceita
+        function aceitou() {
+            document.getElementById('pergunta').style.display = 'none';
+            document.getElementById('sucesso').style.display = 'block';
+            
+            // Fogos de artifício
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => criarFogoArtificio(), i * 100);
+            }
+        }
+
+        function criarFogoArtificio() {
+            const cores = ['#ff6b6b', '#4ecdc4', '#45b7d1', '#f9ca24', '#6c5ce7'];
+            const x = Math.random() * window.innerWidth;
+            const y = Math.random() * window.innerHeight;
+
+            for (let i = 0; i < 30; i++) {
+                const particula = document.createElement('div');
+                particula.className = 'firework';
+                particula.style.background = cores[Math.floor(Math.random() * cores.length)];
+                particula.style.left = x + 'px';
+                particula.style.top = y + 'px';
+                
+                const angulo = (Math.PI * 2 * i) / 30;
+                const distancia = 100 + Math.random() * 100;
+                const dx = Math.cos(angulo) * distancia;
+                const dy = Math.sin(angulo) * distancia;
+                
+                particula.style.setProperty('--x', dx + 'px');
+                particula.style.setProperty('--y', dy + 'px');
+                particula.style.animation = 'explodir 1s ease-out';
+                
+                document.body.appendChild(particula);
+                
+                setTimeout(() => particula.remove(), 1000);
+            }
+        }
+    </script>
+</body>
+</html>
